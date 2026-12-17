@@ -1,0 +1,41 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tfjmnote}[2026/12/17 blue margin annotations with arrows pointing at the text]
+
+\RequirePackage[textsize=scriptsize]{todonotes}
+\RequirePackage{atbegshi}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+% Note boxes: no visible box (white border/background), blue text,
+% right-angle connector ending in an arrowhead pointing at the exact
+% spot in the text (reversed from todonotes' default note->text line).
+% The stub leaving the note grows by a tiny amount for each successive
+% note on the same page, so stacked connectors don't overlap.
+\newcounter{tfjmnotecount}
+\newlength{\tfjmnotestub}
+\AtBeginShipout{\setcounter{tfjmnotecount}{0}}
+\makeatletter
+\renewcommand{\@todonotes@drawLineToRightMargin}{%
+\if@todonotes@line%
+\begin{tikzpicture}[remember picture, overlay]%
+\draw[connectstyle,-{Stealth[length=2mm]}]%
+(inNote.west) -- ++(-\tfjmnotestub,0) |- (inText);%
+\end{tikzpicture}%
+\fi}%
+\renewcommand{\@todonotes@drawLineToLeftMargin}{%
+\if@todonotes@line%
+\begin{tikzpicture}[remember picture, overlay]%
+\draw[connectstyle,-{Stealth[length=2mm]}]%
+(inNote.east) -- ++(\tfjmnotestub,0) |- (inText);%
+\end{tikzpicture}%
+\fi}%
+\makeatother
+
+\newcommand{\note}[1]{%
+    \stepcounter{tfjmnotecount}%
+    \tfjmnotestub=0.5mm\relax
+    \multiply\tfjmnotestub by \numexpr\value{tfjmnotecount}-1\relax
+    \advance\tfjmnotestub by 2mm%
+    \todo[backgroundcolor=white,bordercolor=white,linecolor=blue,textcolor=blue]{#1}}
+
+\endinput
