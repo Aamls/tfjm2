@@ -44,6 +44,14 @@
 *.tmp
 *~
 
+# make4ht / tex4ht (HTML build)
+*.4ct
+*.4tc
+*.dvi
+*.idv
+*.lg
+*.xref
+
 # Build directories
 _build/
 build/

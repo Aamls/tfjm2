@@ -1,0 +1,55 @@
+-- make4ht build file for the HTML build.
+
+-- Work around a bug in make4ht v0.3m (TeX Live 2023): the "mathmlfixes" DOM
+-- filter treats the last row of every array/matrix that *contains text* as
+-- empty and deletes it, so pmatrix column vectors lose their last entry.
+-- Load the original filter source, fix the test in memory, and register it
+-- before make4ht requires it (build files are loaded before the filters).
+do
+  local name = "domfilters.make4ht-mathmlfixes"
+  local path = kpse.find_file("domfilters/make4ht-mathmlfixes.lua", "lua")
+            or kpse.find_file("make4ht-mathmlfixes.lua", "lua")
+  local f = path and io.open(path, "r")
+  if f then
+    local src = f:read("*a")
+    f:close()
+    local patched, n = src:gsub("return count < 2\n",
+      "return count < 2 and el:get_text():match(\"^%%s*$\") ~= nil\n", 1)
+    if n == 1 then
+      package.loaded[name] = assert(load(patched, "@" .. path))()
+    end
+  end
+end
+
+-- Files shipped next to the page in the output directory (created here: make4ht
+-- only creates it later, when copying its own outputs). Make:add_file cannot be
+-- used, as it only takes files from the current (build) directory.
+-- * tfjmnote.js, the note-arrow script loaded by tfjm4ht.cfg, found through
+--   TEXINPUTS (it sits next to this build file);
+-- * the Latin Modern fonts used by the PDF, copied from TeX Live to fonts/ so
+--   the page looks the same even where they are not installed (the CSS in
+--   tfjm4ht.cfg loads them with @font-face).
+local function copy(src, dest)
+  local input = assert(io.open(src, "rb"))
+  local output = assert(io.open(dest, "wb"))
+  output:write(input:read("*a"))
+  output:close()
+  input:close()
+end
+
+local fonts = {
+  "lmroman12-regular.otf", "lmroman12-bold.otf", "lmroman12-italic.otf",
+  "lmromancaps10-regular.otf",
+}
+
+Make:match("html$", function(filename, par)
+  local outdir = par.outdir ~= "" and par.outdir or "."
+  lfs.mkdir(outdir)
+  lfs.mkdir(outdir .. "/fonts")
+  copy(assert(kpse.find_file("tfjmnote.js", "tex"), "tfjmnote.js not found in TEXINPUTS"),
+       outdir .. "/tfjmnote.js")
+  for _, name in ipairs(fonts) do
+    local src = kpse.find_file(name, "opentype fonts")
+    if src then copy(src, outdir .. "/fonts/" .. name) end
+  end
+end)
