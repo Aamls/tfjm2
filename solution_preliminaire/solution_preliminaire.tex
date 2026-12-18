@@ -3,6 +3,8 @@
 \makeatletter
 \def\input@path{{tex/}}
 \makeatother
+\usepackage[T1]{fontenc} % Real accented glyphs (small caps, copy-paste, HTML)
+\usepackage{lmodern}
 \usepackage{graphicx} % Required for inserting images
 \usepackage[
     top=2.5cm,
@@ -29,14 +31,14 @@
 
 \section{\sc{Chaises musicales au restaurant}}
 
-\begin{tfjmenum}
-
 \begin{figure}[ht]
 \centering
 \input{table_ronde.tex}
 \caption{n=6, table ronde, plan de table et consigne de rotation}
 \label{fig1.a}
 \end{figure}
+
+\begin{tfjmenum}
 
     \item[]
     \begin{tfjmenum}

@@ -39,4 +39,9 @@
     \advance\tfjmnotestub by 2mm%
     \todo[backgroundcolor=white,bordercolor=white,linecolor=blue,textcolor=blue]{#1}}
 
+% Longer in-text comment, possibly spanning several paragraphs, in blue.
+% Use this rather than {\color{blue} ...}: tex4ht ignores \color, while
+% this environment is mapped to a CSS-coloured <div> in tfjm4ht.cfg.
+\newenvironment{tfjmcomment}{\par\color{blue}}{\par}
+
 \endinput
