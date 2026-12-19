@@ -1,4 +1,5 @@
 # TFJM²
 
-Dépôt contenant les sources Latex :
-- Solution préliminaire
+## Solution préliminaire
+
+![Solution préliminaire](solution_preliminaire/solution_preliminaire.svg)
