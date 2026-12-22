@@ -1,6 +1,39 @@
-\begin{tfjmenum}
+\documentclass[a4paper,11pt]{article}
+% Packages (tfjmlist, tfjmnote) and HTML build files live in tex/.
+\makeatletter
+\def\input@path{{tex/}}
+\makeatother
+\usepackage[T1]{fontenc} % Real accented glyphs (small caps, copy-paste, HTML)
+\usepackage{lmodern}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm
+]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{stmaryrd}
+\usepackage[b]{esvect}
+\usepackage{tfjmnote}
 
-\item \hspace{1cm}
+\title{
+    $\mathbb{TFJM}^{2}$ 2027\\
+    \sc{Problème 5 : Perdus en forêt}
+}
+\author{Les E$\pi\mathbb{Q}$rieux}
+\date{Décembre 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Question 1}
+
 
 \begin{itemize}
 \item  Soit une droite d d'équation $y = \alpha x$ passant par $O(0,0)\in d$. \note{La cas où $d$ est vertical ne peut pas être mis en equation sous cette forme}
@@ -46,4 +79,4 @@ $\iff I\in\left\{(\beta k, \beta l) \;\middle|\; \beta>1,\ (k,l)\in\mathbb{Z}^2\
 \end{tfjmcomment}
 
 
-\end{tfjmenum}
+\end{document}
