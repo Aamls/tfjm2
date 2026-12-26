@@ -1,0 +1,58 @@
+\documentclass[a4paper,11pt]{article}
+% Packages (tfjmlist, tfjmnote) and HTML build files live in tex/.
+\makeatletter
+\def\input@path{{tex/}}
+\makeatother
+\usepackage[T1]{fontenc} % Real accented glyphs (small caps, copy-paste, HTML)
+\usepackage{lmodern}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm
+]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{stmaryrd}
+\usepackage[b]{esvect}
+\usepackage{tfjmnote}
+
+\title{
+    $\mathbb{TFJM}^{2}$ 2027\\
+    \sc{Problème 2 : Dés personnalisés}
+}
+\author{Les E$\pi\mathbb{Q}$rieux}
+\date{Décembre 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Question 1}
+
+On définit l'ensemble de tous les dés à trois faces de somme $9$ :
+\[
+D = \left\{(a,b,c)\in\mathbb{N}^3 \mid
+a\geq b\geq c\geq 0,\quad a+b+c=9
+\right\}.
+\]
+
+L'ensemble $D$ peut se décomposer de la manière suivante :
+\[
+D = \bigcup_{a=3}^{9} D_{9-a,a},
+\]
+où
+\[
+D_{S,a} =
+\left\{(a,b,c)\in\mathbb{N}^3 \mid
+b+c=S,\quad a\geq b\geq c\geq 0
+\right\}.
+\]
+
+Il est dès lors facile d'écrire la disjonction de cas.
+
+\end{document}
