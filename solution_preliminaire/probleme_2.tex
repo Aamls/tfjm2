@@ -34,25 +34,151 @@
 
 \section{Question 1}
 
-On définit l'ensemble de tous les dés à trois faces de somme $9$ :
+Dans cette question, le dé de Léo a $N_L=3$ faces et sa loi de probabilité est :
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|}
+\hline
+$x_i$ & $2$ & $5$ \\
+\hline
+$P(X_L=x_i)$ & $\frac{2}{3}$ & $\frac{1}{3}$ \\
+\hline
+\end{tabular}
+\end{center}
+car ses faces sont $2$, $2$ et $5$. Son espérance est donc : 
+\[
+\mathbb{E}(X_L)=\frac{2+2+5}{3}=3.
+\]
+
+Le dé de Théo a lui aussi $N_T=3$ faces, que l'on note $a$, $b$ et $c$, et son espérance vaut : 
+\[
+\mathbb{E}(X_T)=3.
+\]
+
+De plus :
+\[
+\mathbb{E}(X_T)=\frac{a+b+c}{3}=3 \iff a+b+c=9.
+\]
+
+Le dé étant équilibré, l'ordre des faces ne compte pas, c'est pourquoi pour faciliter l'identification des configurations possibles du dé on cherche les triplets $(a,b,c)\in\mathbb{N}^3$ tel que $a\geq b\geq c\geq 0$. 
+
+Ainsi, on définit l'ensemble de tous les dés à trois faces de somme $9$ :
 \[
 D = \left\{(a,b,c)\in\mathbb{N}^3 \mid
 a\geq b\geq c\geq 0,\quad a+b+c=9
 \right\}.
-\]
+\] 
 
-L'ensemble $D$ peut se décomposer de la manière suivante :
-\[
-D = \bigcup_{a=3}^{9} D_{9-a,a},
-\]
+L'ensemble $D$ peut se décomposer de la manière suivante : 
+\begin{equation}
+D = \bigcup_{a=3}^{9} D_{9-a,a} \tag{1}\label{eq:ensemble}
+\end{equation}
+
 où
 \[
-D_{S,a} =
+D_{9-a,a} =
 \left\{(a,b,c)\in\mathbb{N}^3 \mid
-b+c=S,\quad a\geq b\geq c\geq 0
+b+c=9-a,\quad a\geq b\geq c\geq 0
 \right\}.
 \]
 
+En effet, soit $(a,b,c)\in D$. 
+
+Si $a<3$, alors $b$ et $c$ sont aussi strictement inférieurs à $3$, donc $a+b+c<9$, ce qui est impossible. De plus, $b\geq 0$ et $c\geq 0$, donc $a\leq a+b+c=9$. Ainsi, $a$ est compris entre $3$ et $9$, et comme $b+c=9-a$, le triplet $(a,b,c)$ appartient à $D_{9-a,a}$. 
+
+Réciproquement, tout triplet de $D_{9-a,a}$ vérifie $a\geq b\geq c\geq 0$ et $a+b+c=9$, donc appartient à $D$. 
+
+L'égalité (\ref{eq:ensemble}) est donc vraie. C'est pourquoi on choisit (\ref{eq:ensemble}) pour $a$ allant  de 3 à 9.  
+
 Il est dès lors facile d'écrire la disjonction de cas.
 
-\end{document}
+\begin{itemize}[itemsep=1.5em]
+    \item Pour $a=3$ :
+    
+    Alors $b+c=6$ avec $3\geq b\geq c\geq 0$.\\
+    La seule possibilité est $b=c=3$, donc $D_{6,3}=\{(3,3,3)\}$.
+
+    \item Pour $a=4$ :
+    
+    Alors $b+c=5$ avec $4\geq b\geq c\geq 0$.\\
+    Or $5=4+1=3+2$, donc $D_{5,4}=\{(4,4,1)\,;\,(4,3,2)\}$.
+
+    \item Pour $a=5$ :
+    
+    Alors $b+c=4$ avec $5\geq b\geq c\geq 0$.\\
+    Or $4=4+0=3+1=2+2$, donc $D_{4,5}=\{(5,4,0)\,;\,(5,3,1)\,;\,(5,2,2)\}$.
+
+    \item Pour $a=6$ :
+    
+    Alors $b+c=3$ avec $6\geq b\geq c\geq 0$.\\
+    Or $3=3+0=2+1$, donc $D_{3,6}=\{(6,3,0)\,;\,(6,2,1)\}$.
+
+    \item Pour $a=7$ :
+    
+    Alors $b+c=2$ avec $7\geq b\geq c\geq 0$. \\
+    Or $2=2+0=1+1$, donc $D_{2,7}=\{(7,2,0)\,;\,(7,1,1)\}$.
+
+    \item Pour $a=8$ :
+    
+    Alors $b+c=1$ avec $8\geq b\geq c\geq 0$. \\
+    Or $1=1+0$, donc $D_{1,8}=\{(8,1,0)\}$. 
+
+    \item Pour $a=9$ :
+    
+    Alors $b+c=0$, donc $b=c=0$ et $D_{0,9}=\{(9,0,0)\}$. 
+\end{itemize}
+
+On récapitule toutes les configurations possibles dans le tableau suivant :
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|l|}
+\hline
+$a$ & $b+c$ & Ensemble & Configurations $(a,b,c)$ \\
+\hline
+$9$ & $0$ & $D_{0,9}$ & $(9,0,0)$ \\
+\hline
+$8$ & $1$ & $D_{1,8}$ & $(8,1,0)$ \\
+\hline
+$7$ & $2$ & $D_{2,7}$ & $(7,2,0)$ ; $(7,1,1)$ \\
+\hline
+$6$ & $3$ & $D_{3,6}$ & $(6,3,0)$ ; $(6,2,1)$ \\
+\hline
+$5$ & $4$ & $D_{4,5}$ & $(5,4,0)$ ; $(5,3,1)$ ; $(5,2,2)$ \\
+\hline
+$4$ & $5$ & $D_{5,4}$ & $(4,4,1)$ ; $(4,3,2)$ \\
+\hline
+$3$ & $6$ & $D_{6,3}$ & $(3,3,3)$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Il y a donc $12$ configurations possibles du dé de Théo. Pour chacune d'entre elles, on calcule le score $S_T$, que l'on note $S_{(a,b,c)}$.
+
+Pour $(9,0,0)$ :
+\begin{align*}
+    S_{(9,0,0)} &= P(X_T>X_L) + \frac{1}{2}P(X_T=X_L)\\
+    &= P(X_T=9) + \frac{1}{2}P(\varnothing)\\
+    &= \frac{1}{3}.
+\end{align*}
+
+De même, on trouve :
+\begin{align*}
+    S_{(8,1,0)} &= \frac{1}{3} & S_{(7,2,0)} &= \frac{4}{9} & S_{(7,1,1)} &= \frac{1}{3} & S_{(6,3,0)} &= \frac{5}{9}\\[4pt]
+    S_{(6,2,1)} &= \frac{4}{9} & S_{(5,4,0)} &= \frac{1}{2} & S_{(5,3,1)} &= \frac{1}{2} & S_{(5,2,2)} &= \frac{1}{2}\\[4pt]
+    S_{(4,4,1)} &= \frac{4}{9} & S_{(4,3,2)} &= \frac{5}{9} & S_{(3,3,3)} &= \frac{2}{3}
+\end{align*}
+
+En mettant tous les scores au même dénominateur, on peut les classer par ordre croissant :
+\begin{align*}
+    S_{(9,0,0)}=S_{(8,1,0)}=S_{(7,1,1)}=\frac{6}{18}
+    &\leq S_{(7,2,0)}=S_{(6,2,1)}=S_{(4,4,1)}=\frac{8}{18}\\
+    &\leq S_{(5,4,0)}=S_{(5,3,1)}=S_{(5,2,2)}=\frac{9}{18}\\
+    &\leq S_{(6,3,0)}=S_{(4,3,2)}=\frac{10}{18}\\
+    &\leq S_{(3,3,3)}=\frac{12}{18}.
+\end{align*}
+
+\begin{tfjmenum}
+    \item Le pire score possible de Théo est donc $\dfrac{1}{3}$, atteint avec $(9,0,0)$, $(8,1,0)$ et $(7,1,1)$.
+    \item Le meilleur score possible de Théo est donc $\dfrac{2}{3}$, atteint avec $(3,3,3)$.
+\end{tfjmenum} 
