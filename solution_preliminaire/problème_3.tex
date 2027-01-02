@@ -1,0 +1,79 @@
+\documentclass[a4paper,11pt]{article}
+% Packages (tfjmlist, tfjmnote) and HTML build files live in tex/.
+\makeatletter
+\def\input@path{{tex/}}
+\makeatother
+\usepackage[T1]{fontenc} % Real accented glyphs (small caps, copy-paste, HTML)
+\usepackage{lmodern}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm
+]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{stmaryrd}
+\usepackage[b]{esvect}
+\usepackage{tfjmnote}
+
+\title{
+    $\mathbb{TFJM}^{2}$ 2027\\
+    \sc{Problème 3 : La couturière de vérité}
+}
+\author{Les E$\pi\mathbb{Q}$rieux}
+\date{Décembre 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Question 1}
+
+
+\subsection*{$\bullet$ Existence d'une configuration impossible ?}
+
+Dans le cas présenté, $n = 5$ et $m = 1$ . Il y a donc 5 joueurs : 1 méchant et 4 gentils (car $n-m = 5-1 = 4$). Chacun des 4 gentils reçoit une information du meneur de jeu constituée d'une paire de joueurs, ici le nom d'un gentil parmi les 3 autres et le nom du méchant (sans savoir lequel des deux est le gentil et lequel est le méchant). L'unique méchant ne reçoit aucune information. Ainsi, pour que la configuration soit possible, il est nécessaire que le nom d'au moins un joueur soit cité 4 fois (minimum). Une configuration impossible est donc celle qui ne permet pas lorsque l'on rassemble les paires d'avoir le nom d'au moins 1 joueur répété au moins 4 fois. En voici un exemple :
+
+\[
+\begin{array}{lcl}
+A & \rightarrow & (B ; C) \\
+B & \rightarrow & (C ; D) \\
+C & \rightarrow & (D ; E) \\
+D & \rightarrow & (E ; A) \\
+E & \rightarrow & (A ; B)
+\end{array}
+\]
+
+Donc il existe bien une configuration impossible.
+
+\subsection*{$\bullet$ Existence d'une configuration telle que 2 joueurs pourraient chacun être le méchant ?}
+
+Comme dans le cas précédent, pour que la configuration soit possible, il faut que le nom d'au moins 1 joueur soit cité par les 4 autres. Afin d'avoir un doute entre 2 joueurs, il est nécessaire que 3 joueurs (3 gentils) donnent la même paire constituée du nom des 2 autres joueurs. Ce qui permet de déterminer que 3 joueurs sont gentils est qu'aucun d'entre eux n'a le nom des 2 autres dans sa paire (il est donc impossible que l'un d'entre eux soit cité 4 fois au total). Les 2 joueurs restants doivent chacun donné le nom de l'autre ainsi que celui d'un des 3 gentils. Ainsi chacun de ces 2 joueurs sera cité 4 fois mais on ne pourra pas affirmer avec certitude lequel est le méchant. En voici un exemple :
+
+\[
+\begin{array}{lcl}
+A & \rightarrow & (B; C)\\
+B & \rightarrow & (A; E)\\
+C & \rightarrow & (B; A)\\
+D & \rightarrow & (B; A)\\
+E &\rightarrow & (B; A)\\
+\end{array}
+\]
+
+Donc il existe bien une configuration telle que 2 joueurs puissent être le méchant.
+
+\subsection*{$\bullet$ Existence d'une configuration telle que 3 joueurs pourraient chacun être le méchant ?}
+
+Raisonnons par l'absurde afin de mettre en évidence une contradiction. On imagine qu'une telle configuration existe. Pour avoir un doute entre 3 joueurs, on peut considérer les 2 joueurs restants donnant chacun une paire identique à celle de l'autre. Puisque $m = 1$ (1 seul méchant), on en déduit que ces 2 joueurs sont gentils (un gentil ne peut pas se citer lui-même). Le doute est donc parmi les 3 autres joueurs. Or une paire contient exactement et seulement 2 noms (éléments). Comme les deux paires des 2 gentils sont identiques, le nom d'un des 3 autres joueurs ne sera pas cité (cela signifie que l'un d'entre eux ne sera pas cité 4 fois et est donc forcément un gentil). C'est absurde.
+
+Donc il n'existe pas de configuration telle que 3 joueurs puissent être le méchant.
+
+
+
+
+\end{document}
